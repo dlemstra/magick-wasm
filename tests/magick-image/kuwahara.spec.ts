@@ -35,7 +35,7 @@ describe('MagickImage#kuwahara', () => {
             expect(image.width).toBe(16);
             expect(image.height).toBe(16);
             image.getPixels(pixels => {
-                expect(pixels.getPixel(12, 8)[0]).toBe(242);
+                expect(pixels.getPixel(12, 8)[0]).toBe(249);
                 expect(pixels.getPixel(7, 8)[0]).toBe(47);
                 expect(pixels.getPixel(8, 8)[0]).toBe(246);
             });

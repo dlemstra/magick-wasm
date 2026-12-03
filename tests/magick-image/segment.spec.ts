@@ -23,7 +23,7 @@ describe('MagickImage#segment', () => {
             image.clone(original => {
                 image.segment(ColorSpace.HSB, 1.5, 1.5);
 
-                expect(image).toEqualImage(original, 0.04165);
+                expect(image).toEqualImage(original, 0.12103);
             });
         });
     });

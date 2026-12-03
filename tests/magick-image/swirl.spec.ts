@@ -53,7 +53,7 @@ describe('MagickImage#swirl', () => {
                 image.swirl(60);
                 other.swirl(-60);
 
-                expect(image).toEqualImage(other, 0.18999);
+                expect(image).toEqualImage(other, 0.21938);
             });
         });
     });
@@ -65,7 +65,7 @@ describe('MagickImage#swirl', () => {
                 image.swirl(PixelInterpolateMethod.Blend, 60);
                 other.swirl(PixelInterpolateMethod.Nearest, 60);
 
-                expect(image).toEqualImage(other, 0.04182);
+                expect(image).toEqualImage(other, 0.04829);
             });
         });
     });

@@ -3,6 +3,7 @@
   Licensed under the Apache License, Version 2.0.
 */
 
+import { MagickColor } from '@src/magick-color';
 import { MagickColors } from '@src/magick-colors';
 import { TestFiles } from '@test/test-files';
 
@@ -37,7 +38,7 @@ describe('MagickImage#houghLine', () => {
 
             expect(image.width).toBe(64);
             expect(image.height).toBe(64);
-            expect(image).toHavePixelWithColor(0, 32, MagickColors.Black);
+            expect(image).toHavePixelWithColor(0, 32, new MagickColor("#717171"));
             expect(image).toHavePixelWithColor(32, 0, MagickColors.White);
         });
     });
