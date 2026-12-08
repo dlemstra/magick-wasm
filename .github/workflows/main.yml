@@ -22,7 +22,7 @@ jobs:
     strategy:
       matrix:
         node: [22, 24, 26]
-        os: [ubuntu-24.04, macOS-14, windows-2022]
+        os: [ubuntu-latest, macOS-latest, windows-latest]
 
     steps:
       - name: Use node ${{matrix.node}}
