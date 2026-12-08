@@ -7,6 +7,7 @@ import { ImageMagick } from '@src/image-magick';
 import { MagickColors } from '@src/magick-colors';
 import { MagickFormat } from '@src/enums/magick-format';
 import { MagickReadSettings } from '@src/settings/magick-read-settings';
+import { IMagickImage } from '@src/magick-image';
 import { TestFiles } from '@test/test-files';
 import { bogusAsyncMethod } from '@test/bogus-async';
 
@@ -145,5 +146,20 @@ describe('ImageMagick#read', () => {
         })
         .rejects
         .toThrow('The result of the function cannot be the instance that has been disposed.');
+    });
+
+    it('should dispose the image when an async callback throws', async () => {
+        let image!: IMagickImage;
+        const error = new Error('callback failed');
+
+        await expect(ImageMagick.read('logo:', async (instance) => {
+            image = instance;
+            await bogusAsyncMethod();
+            throw error;
+        }))
+        .rejects
+        .toBe(error);
+
+        expect(() => image.width).toThrow('instance is disposed');
     });
 });
