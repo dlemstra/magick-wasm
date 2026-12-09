@@ -19,6 +19,9 @@ export class Disposable {
                     Disposable.checkResult(instance, resolvedResult);
 
                     return resolvedResult;
+                }, error => {
+                    instance.dispose();
+                    throw error;
                 });
             } else {
                 instance.dispose();
