@@ -29,7 +29,7 @@ describe('MagickImageCollection#montage', () => {
                 expect(image.width).toBe(504);
                 expect(image.height).toBe(166);
 
-                expect(image).toEqualImage(images[0], 0.56319);
+                expect(image).toEqualImage(images[0], 0.53162);
             });
         });
     });

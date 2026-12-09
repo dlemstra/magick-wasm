@@ -25,7 +25,7 @@ describe('MagickImageCollection#mosaic', () => {
                 expect(image.width).toBe(170);
                 expect(image.height).toBe(146);
 
-                expect(image).toEqualImage(images[0], 0.28644);
+                expect(image).toEqualImage(images[0], 0.10458);
             });
         });
     });

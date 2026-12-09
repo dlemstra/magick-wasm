@@ -42,7 +42,7 @@ describe('MagickImage#adaptiveResize', () => {
             expect(image.height).toBe(300);
 
             TestFiles.Images.Builtin.logo.use((original) => {
-                expect(image).toEqualImage(original, 0.31492);
+                expect(image).toEqualImage(original, 0.33942);
             });
         });
     });

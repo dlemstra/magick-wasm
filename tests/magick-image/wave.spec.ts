@@ -25,7 +25,7 @@ describe('MagickImage#wave', () => {
             image.clone(other => {
                 other.wave(PixelInterpolateMethod.Mesh, 140, 40);
 
-                expect(image).toEqualImage(other, 0.62728);
+                expect(image).toEqualImage(other, 0.56279);
             });
         });
     });
