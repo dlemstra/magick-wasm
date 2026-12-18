@@ -50,7 +50,7 @@
     "devDependencies": {
         "@dlemstra/magick-native": "2026.1207.1204",
         "@types/jsdom": "30.0.0",
-        "@types/node": "26.6.11",
+        "@types/node": "26.6.12",
         "@typescript-eslint/eslint-plugin": "8.75.0",
         "@typescript-eslint/parser": "8.75.0",
         "dts-bundle-generator": "10.0.0",
