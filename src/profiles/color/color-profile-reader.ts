@@ -135,10 +135,10 @@ export class ColorProfileReader {
     }
 
     private readTextTypeValue(length: number): string | null {
-        if (!this._reader.skip(4))
+        if (length < 8 || this._reader.readString(4) === null)
             return null;
 
-        return this._reader.readString(length);
+        return this._reader.readString(length - 8);
     }
 }
 
