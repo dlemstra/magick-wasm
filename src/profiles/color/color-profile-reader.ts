@@ -100,12 +100,14 @@ export class ColorProfileReader {
         if (offset === null || length === null)
             return null;
 
-        const originalIndex = this._reader.index;
-
-        if (!this._reader.seek(offset))
+        if (length < 4)
             return null;
 
-        const value = this.readTagValue(length);
+        const originalIndex = this._reader.index;
+
+        let value: string | null = null;
+        if (this._reader.seek(offset))
+            value = this.readTagValue(length);
 
         this._reader.seek(originalIndex);
 
@@ -117,7 +119,7 @@ export class ColorProfileReader {
             case 'desc':
                 return this.readTextDescriptionTypeValue();
             case 'text':
-                return this.readTextTypeValue(length);
+                return this.readTextTypeValue(length - 4);
             default:
                 return null;
         }
@@ -135,10 +137,10 @@ export class ColorProfileReader {
     }
 
     private readTextTypeValue(length: number): string | null {
-        if (!this._reader.skip(4))
+        if (length < 4 || !this._reader.skip(4))
             return null;
 
-        return this._reader.readString(length);
+        return this._reader.readString(length - 4);
     }
 }
 

@@ -45,7 +45,7 @@ export class EndianReader {
     }
 
     seek(index: number): boolean {
-        if (index >= this._data.length)
+        if (index > this._data.length)
             return false;
 
         this._index = index;
@@ -54,7 +54,7 @@ export class EndianReader {
     }
 
     skip(value: number): boolean {
-        if (this._index + value >= this._data.length)
+        if (this._index + value > this._data.length)
             return false;
 
         this._index += value;
